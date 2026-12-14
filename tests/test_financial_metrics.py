@@ -133,3 +133,16 @@ def test_negative_financial_values(field):
 
     with pytest.raises(ValueError, match=f"{field} cannot be negative"):
         calculate_financial_metrics(financial_data)
+
+def test_negative_net_income_allowed():
+    financial_data = {
+        "revenue": 500000,
+        "net_income": -50000,
+        "total_assets": 800000,
+        "total_liabilities": 400000,
+        "current_assets": 300000,
+        "current_liabilities": 150000
+    }
+    result = calculate_financial_metrics(financial_data)
+    
+    assert result["net_profit_margin"] == -10.0
