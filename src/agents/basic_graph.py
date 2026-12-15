@@ -34,9 +34,14 @@ def analysis_node(state: FinancialState) -> dict:
     print("Analysis node is running...")
 
     research_result = state["analysis"]
+    metrics = state["financial_metrics"]
 
-    return {
-        "analysis": research_result + " Basic analysis completed."
+    net_profit_margin = metrics["net_profit_margin"]
+    debt_ratio = metrics["debt_ratio"]
+    current_ratio = metrics["current_ratio"]
+    
+    return{
+        research_result + metrics 
     }
 
 def financial_metrics_node(state: FinancialState) -> dict:
