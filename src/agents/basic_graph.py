@@ -40,8 +40,29 @@ def analysis_node(state: FinancialState) -> dict:
     debt_ratio = metrics["debt_ratio"]
     current_ratio = metrics["current_ratio"]
     
-    return{
-        research_result + metrics 
+    if current_ratio < 1.0:
+        liquidity_status = "Potential liquidity concern"
+
+    elif current_ratio < 1.5:
+        liquidity_status = "Moderate liquidity"
+
+    elif current_ratio <= 2.0:
+        liquidity_status = "Healthy liquidity"
+
+    else:
+        liquidity_status = "Strong liquidity"
+                
+
+    summary = f"""
+    Financial Summary: {state["company"]}
+    Profitability: {net_profit_margin}%
+    Debt Position: {debt_ratio}%
+    Liquidity: {current_ratio}
+    Research: {research_result}
+    Liquidity Status: {liquidity_status}
+    """
+    return {
+        "analysis": summary
     }
 
 def financial_metrics_node(state: FinancialState) -> dict:
