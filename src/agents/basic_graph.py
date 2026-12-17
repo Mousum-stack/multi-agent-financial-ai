@@ -37,6 +37,16 @@ def analysis_node(state: FinancialState) -> dict:
     metrics = state["financial_metrics"]
 
     net_profit_margin = metrics["net_profit_margin"]
+    
+    if net_profit_margin < 0:
+        profitability_status = "Loss-making"
+    elif net_profit_margin < 5:
+        profitability_status = "Low Profitability"
+    elif net_profit_margin < 15:
+        profitability_status = "Moderate Profitability"
+    else:
+        profitability_status = "Strong Profitability"     
+     
     debt_ratio = metrics["debt_ratio"]
     current_ratio = metrics["current_ratio"]
     
@@ -60,6 +70,7 @@ def analysis_node(state: FinancialState) -> dict:
     Liquidity: {current_ratio}
     Research: {research_result}
     Liquidity Status: {liquidity_status}
+    Profitability Status : {profitability_status}
     """
     return {
         "analysis": summary
