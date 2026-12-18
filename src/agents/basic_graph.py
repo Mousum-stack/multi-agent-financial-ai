@@ -48,6 +48,15 @@ def analysis_node(state: FinancialState) -> dict:
         profitability_status = "Strong Profitability"     
      
     debt_ratio = metrics["debt_ratio"]
+    if debt_ratio < 30:
+        debt_status = "Low debt risk"
+    elif debt_ratio < 50:
+        debt_status = "Moderate debt risk"
+    elif debt_ratio < 70:
+        debt_status = "High debt risk"
+    else:
+        debt_status = "Very high debt risk"
+    
     current_ratio = metrics["current_ratio"]
     
     if current_ratio < 1.0:
@@ -71,6 +80,7 @@ def analysis_node(state: FinancialState) -> dict:
     Research: {research_result}
     Liquidity Status: {liquidity_status}
     Profitability Status : {profitability_status}
+    Debt Status : {debt_status}
     """
     return {
         "analysis": summary
