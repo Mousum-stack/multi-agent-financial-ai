@@ -1,24 +1,6 @@
 from src.agents.basic_graph import analysis_node
 import pytest
 
-
-def test_healthy_liquidity_classification():
-
-    sample_state = {
-        "company": "NVIDIA",
-        "analysis": "Research completed for NVIDIA.",
-        "financial_metrics": {
-            "net_profit_margin": 15.0,
-            "debt_ratio": 50.0,
-            "current_ratio": 2.0
-        }
-    }
-
-    result = analysis_node(sample_state)
-
-    assert "Healthy liquidity" in result["analysis"]
-    
-
 @pytest.mark.parametrize(
     "current_ratio, expected_status",
     [
