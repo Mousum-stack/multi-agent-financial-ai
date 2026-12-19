@@ -29,6 +29,36 @@ def research_node(state: FinancialState) -> dict:
     }
 
 
+def classify_profitability(net_profit_margin: float) -> str:
+    if net_profit_margin < 0:
+        return "Loss-making"
+    elif net_profit_margin < 5:
+        return "Low Profitability"
+    elif net_profit_margin < 15:
+        return "Moderate Profitability"
+    else:
+        return "Strong Profitability"
+
+def classify_debt(debt_ratio: float) -> str:
+    if debt_ratio < 30:
+        return "Low debt risk"
+    elif debt_ratio < 50:
+        return "Moderate debt risk"
+    elif debt_ratio < 70:
+        return "High debt risk"
+    else:
+        return "Very high debt risk"
+    
+def classify_liquidity(current_ratio: float) -> str:
+    if current_ratio < 1.0:
+        return "Potential liquidity concern"
+    elif current_ratio < 1.5:
+        return "Moderate liquidity"
+    elif current_ratio <= 2.0:
+        return "Healthy liquidity"
+    else:
+        return "Strong liquidity"
+    
 # 3. Define the second node
 def analysis_node(state: FinancialState) -> dict:
     print("Analysis node is running...")
@@ -37,41 +67,15 @@ def analysis_node(state: FinancialState) -> dict:
     metrics = state["financial_metrics"]
 
     net_profit_margin = metrics["net_profit_margin"]
+
+    profitability_status = classify_profitability(net_profit_margin)     
     
-    if net_profit_margin < 0:
-        profitability_status = "Loss-making"
-    elif net_profit_margin < 5:
-        profitability_status = "Low Profitability"
-    elif net_profit_margin < 15:
-        profitability_status = "Moderate Profitability"
-    else:
-        profitability_status = "Strong Profitability"     
-     
     debt_ratio = metrics["debt_ratio"]
-    if debt_ratio < 30:
-        debt_status = "Low debt risk"
-    elif debt_ratio < 50:
-        debt_status = "Moderate debt risk"
-    elif debt_ratio < 70:
-        debt_status = "High debt risk"
-    else:
-        debt_status = "Very high debt risk"
+    debt_status = classify_debt(debt_ratio)
     
     current_ratio = metrics["current_ratio"]
-    
-    if current_ratio < 1.0:
-        liquidity_status = "Potential liquidity concern"
-
-    elif current_ratio < 1.5:
-        liquidity_status = "Moderate liquidity"
-
-    elif current_ratio <= 2.0:
-        liquidity_status = "Healthy liquidity"
-
-    else:
-        liquidity_status = "Strong liquidity"
+    liquidity_status = classify_liquidity(current_ratio)
                 
-
     summary = f"""
     Financial Summary: {state["company"]}
     Profitability: {net_profit_margin}%
