@@ -1,3 +1,4 @@
+import math 
 from src.agents.basic_graph import (
     analysis_node,
     classify_profitability,
@@ -137,3 +138,67 @@ def test_classify_liquidity(current_ratio, expected_status):
     result = classify_liquidity(current_ratio)
 
     assert result == expected_status
+    
+@pytest.mark.parametrize(
+    "invalid_value",
+    ["50", True, None]
+)
+def test_classify_profitability_rejects_invalid_values(invalid_value):
+    with pytest.raises(ValueError):
+        classify_profitability(invalid_value)
+
+
+@pytest.mark.parametrize(
+    "invalid_value",
+    ["50", True, None]
+)
+def test_classify_debt_rejects_invalid_values(invalid_value):
+    with pytest.raises(ValueError):
+        classify_debt(invalid_value)
+    
+    
+@pytest.mark.parametrize(
+    "invalid_value",
+    ["2.0", True, None]
+)
+def test_classify_liquidity_rejects_invalid_values(invalid_value):
+    with pytest.raises(ValueError):
+        classify_liquidity(invalid_value)
+           
+@pytest.mark.parametrize(
+    "invalid_value",
+    [
+        float("nan"),
+        float("inf"),
+        float("-inf")
+    ]
+)
+def test_classify_profitability_rejects_non_finite_values(invalid_value):
+    with pytest.raises(ValueError, match="must be a finite number"):
+        classify_profitability(invalid_value)
+        
+        
+@pytest.mark.parametrize(
+    "invalid_value",
+    [
+        float("nan"),
+        float("inf"),
+        float("-inf")
+    ]
+)
+def test_classify_debt_rejects_non_finite_values(invalid_value):
+    with pytest.raises(ValueError, match="must be a finite number"):
+        classify_debt(invalid_value)
+
+
+@pytest.mark.parametrize(
+    "invalid_value",
+    [
+        float("nan"),
+        float("inf"),
+        float("-inf")
+    ]
+)
+def test_classify_liquidity_rejects_non_finite_values(invalid_value):
+    with pytest.raises(ValueError, match="must be a finite number"):
+        classify_liquidity(invalid_value)
