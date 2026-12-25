@@ -1,6 +1,5 @@
-
+from src.utils.validation import validate_numeric
 from typing import TypedDict
-import math
 from langgraph.graph import StateGraph, START, END
 from src.tools.financial_metrics import calculate_financial_metrics
 
@@ -28,15 +27,8 @@ def research_node(state: FinancialState) -> dict:
         "analysis": f"Research completed for {company}."
     }
 
-def validate_ratio(value: float, field_name: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{field_name} must be a numeric value")
-
-    if not math.isfinite(value):
-        raise ValueError(f"{field_name} must be a finite number")
-    
 def classify_profitability(net_profit_margin: float) -> str:
-    validate_ratio(net_profit_margin, "net_profit_margin")
+    validate_numeric(net_profit_margin, "net_profit_margin")
     if net_profit_margin < 0:
         return "Loss-making"
     elif net_profit_margin < 5:
@@ -47,7 +39,7 @@ def classify_profitability(net_profit_margin: float) -> str:
         return "Strong Profitability"
 
 def classify_debt(debt_ratio: float) -> str:
-    validate_ratio(debt_ratio, "debt_ratio")
+    validate_numeric(debt_ratio, "debt_ratio")
     if debt_ratio < 30:
         return "Low debt risk"
     elif debt_ratio < 50:
@@ -58,7 +50,7 @@ def classify_debt(debt_ratio: float) -> str:
         return "Very high debt risk"
     
 def classify_liquidity(current_ratio: float) -> str:
-    validate_ratio(current_ratio, "current_ratio")
+    validate_numeric(current_ratio, "current_ratio")
     if current_ratio < 1.0:
         return "Potential liquidity concern"
     elif current_ratio < 1.5:
