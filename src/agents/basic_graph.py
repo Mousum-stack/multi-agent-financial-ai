@@ -15,7 +15,8 @@ class FinancialState(TypedDict):
     current_liabilities: float
     analysis: str
     financial_metrics: dict
-
+    previous_revenue: float
+    financial_trends: dict
 
 # 2. Define the first node
 def research_node(state: FinancialState) -> dict:
