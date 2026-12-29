@@ -138,7 +138,8 @@ def run_financial_graph(
         "company": company,
         **financial_data,
         "analysis": "",
-        "financial_metrics": {}
+        "financial_metrics": {},
+        "financial_trends": {}
     }
 
     return graph.invoke(initial_state)
@@ -150,16 +151,18 @@ def run_financial_graph(
 if __name__ == "__main__":
 
     initial_state: FinancialState = {
-    "company": "NVIDIA",
-    "revenue": 1000000,
-    "net_income": 150000,
-    "total_assets": 800000,
-    "total_liabilities": 400000,
-    "current_assets": 300000,
-    "current_liabilities": 150000,
-    "analysis": "",
-    "financial_metrics": {}
-}
+        "company": "NVIDIA",
+        "revenue": 1000000,
+        "previous_revenue": 4000000,
+        "net_income": 150000,
+        "total_assets": 800000,
+        "total_liabilities": 400000,
+        "current_assets": 300000,
+        "current_liabilities": 150000,
+        "analysis": "",
+        "financial_metrics": {},
+        "financial_trends": {}
+    }
 
     print("\n--- INVOKE ---")
 
