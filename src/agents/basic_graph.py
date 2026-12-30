@@ -3,6 +3,11 @@ from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
 from src.tools.financial_metrics import calculate_financial_metrics
 
+from src.tools.financial_trends import (
+    calculate_revenue_growth,
+    calculate_adjusted_revenue_change,
+    calculate_absolute_revenue_change,
+)
 
 # 1. Define the state schema
 class FinancialState(TypedDict):
@@ -108,19 +113,56 @@ def financial_metrics_node(state: FinancialState) -> dict:
         "financial_metrics": metrics
     }
     
+def financial_trends_node(state: FinancialState) -> dict:
+    current_revenue = state["revenue"]
+    previous_revenue = state["previous_revenue"]
+
+    absolute_change = calculate_absolute_revenue_change(
+        current_revenue,
+        previous_revenue
+    )
+
+    if previous_revenue > 0:
+        percentage_change = calculate_revenue_growth(
+            current_revenue,
+            previous_revenue
+        )
+        calculation_type = "standard_growth"
+
+    elif previous_revenue < 0:
+        percentage_change = calculate_adjusted_revenue_change(
+            current_revenue,
+            previous_revenue
+        )
+        calculation_type = "adjusted_change"
+
+    else:
+        percentage_change = None
+        calculation_type = "unavailable"
+
+    return {
+        "financial_trends": {
+            "absolute_revenue_change": absolute_change,
+            "percentage_change": percentage_change,
+            "calculation_type": calculation_type
+        }
+    }
+    
 # 4. Create the graph builder
 graph_builder = StateGraph(FinancialState)
 
 
 # 5. Register the nodes
 graph_builder.add_node("research", research_node)
-graph_builder.add_node("analysis", analysis_node)
 graph_builder.add_node("financial_metrics", financial_metrics_node)
+graph_builder.add_node("financial_trends", financial_trends_node)
+graph_builder.add_node("analysis", analysis_node)
 
 # 6. Define the execution path
 graph_builder.add_edge(START, "research")
 graph_builder.add_edge("research", "financial_metrics")
-graph_builder.add_edge("financial_metrics", "analysis")
+graph_builder.add_edge("financial_metrics", "financial_trends")
+graph_builder.add_edge("financial_trends", "analysis")
 graph_builder.add_edge("analysis", END)
 
 
